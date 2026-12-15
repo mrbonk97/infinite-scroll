@@ -1,16 +1,8 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import type { Metadata } from "next";
+import { notoSans } from "@/lib/fonts";
+import { TanstackProvider } from "@/lib/tanstack-provider";
+import { LeftNav } from "@/components/left-nav";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -19,11 +11,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="ko" className={`${notoSans.variable} ${notoSans.className}`}>
+      <body>
+        <TanstackProvider>
+          <div className="lg:flex">
+            <LeftNav />
+            <div className="min-w-0 flex-1">{children}</div>
+          </div>
+        </TanstackProvider>
+      </body>
     </html>
   );
 }
